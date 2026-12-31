@@ -4,5 +4,5 @@ export const LINKS = [
   ['Email', ''],
   ['LinkedIn', 'https://www.linkedin.com/in/inof-raditia-pratama-a47a3737a'],
   ['GitHub', 'https://github.com/Hivvhivv'],
-  ['Instagram', ''],
+  ['Instagram', 'https://www.instagram.com/inofraditiaa'],
 ];

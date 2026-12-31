@@ -2,6 +2,12 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script>
+      // the night light stays as it was left; set before the first paint, so nothing flashes
+      try {
+        if (localStorage.getItem('night') === '1') document.documentElement.classList.add('night');
+      } catch {}
+    </script>
     <title>Inof Raditia Pratama</title>
     <meta
       name="claude:search"

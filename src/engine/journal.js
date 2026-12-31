@@ -1,5 +1,5 @@
 import { NOTES } from '../data/notes.js';
-import { $, cl } from './helpers.js';
+import { $, cl, root } from './helpers.js';
 import { hooks, view } from './camera.js';
 
 /* MY SPACE: turn the clock, the light follows */
@@ -79,8 +79,16 @@ $('clock').onpointermove = (e) => {
 };
 
 $('clock').onpointerup = $('clock').onpointercancel = () => (g = null);
+// the clock starts in the morning, or in the evening with the night light on
+let night = null;
 hooks.journal = {
   size() {
+    const dark = root.classList.contains('night');
+    if (dark !== night) {
+      night = dark;
+      H.value = dark ? 20.5 : 7;
+    }
+
     const v = view('journal');
     S.style.setProperty('--lx', 50 + ((558 - v.x) / v.w) * 100 + '%');
     S.style.setProperty(

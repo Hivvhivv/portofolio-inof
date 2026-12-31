@@ -39,7 +39,7 @@ export default function Journal() {
           aria-label="Time of day"
         />
       </div>
-      <p className="tip">Turn the clock. Sample notes.</p>
+      <p className="tip">Turn the clock.</p>
     </section>
   );
 }

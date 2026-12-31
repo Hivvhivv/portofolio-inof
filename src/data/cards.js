@@ -1,5 +1,6 @@
 // Add or edit portfolio cards here.
-// n name, j type, s summary, a/b main texts, w parts, l lesson, r related projects, c background, img pictures, link
+// n name, j type, s summary, a/b main texts, w parts, l lesson, r related projects, c background, img pictures, link,
+// code repository, stack technologies: [name in tech.js, what it does in this project]
 
 export const PROJECTS = [
   {
@@ -11,6 +12,15 @@ export const PROJECTS = [
     img: ['hearme.jpg', 'hearme-2.jpg', 'hearme-3.jpg'],
     card: 'hearme-card.jpg',
     link: 'https://hearmee.vercel.app',
+    code: 'https://github.com/Hivvhivv/HearMe',
+    stack: [
+      ['react', 'Every page people see, built from reusable parts.'],
+      ['ts', 'Typed code, so mistakes show up before users find them.'],
+      ['tailwind', 'The colours, spacing and layout.'],
+      ['express', 'The server behind it: accounts, journals, the forum.'],
+      ['mongodb', 'Where moods, journals and posts are stored.'],
+      ['socket', 'Live chat, without refreshing the page.'],
+    ],
     s: 'Someone to talk to, any time, without being judged.',
     a: 'HearMe brings mental health support into one place: a mood tracker, a private journal, self-care content, and ways to reach other people.',
     bh: 'How it works',
@@ -34,6 +44,14 @@ export const PROJECTS = [
     img: ['pantaumanis.jpg', 'pantaumanis-2.jpg', 'pantaumanis-3.jpg'],
     card: 'pantaumanis-card.jpg',
     link: 'https://pantaumanis.vercel.app',
+    code: 'https://github.com/Hivvhivv/PantauManis',
+    stack: [
+      ['next', 'Pages and server together in one project.'],
+      ['ts', 'Typed code, so mistakes show up before users find them.'],
+      ['postgres', 'Where the daily drink logs are stored.'],
+      ['prisma', 'The link between the code and the database.'],
+      ['chart', 'The daily and weekly charts.'],
+    ],
     s: 'Small steps, new habits: a daily log for sweet drinks.',
     a: 'PantauManis lets people write down their sweet drinks every day and watch their own progress, at their own pace. It was made for a health study.',
     bh: 'How it works',
@@ -56,6 +74,15 @@ export const PROJECTS = [
     flat: 1,
     img: ['dashsehat.jpg', 'dashsehat-2.jpg', 'dashsehat-3.jpg'],
     card: 'dashsehat-card.jpg',
+    link: 'https://dietdash.vercel.app',
+    code: 'https://github.com/Hivvhivv/DietDash',
+    stack: [
+      ['next', 'Pages and server together in one project.'],
+      ['react', 'The lessons, menus and profile people click through.'],
+      ['ts', 'Typed code, so mistakes show up before users find them.'],
+      ['mongodb', 'Where lessons and learning progress are stored.'],
+      ['zod', 'Checks what people fill in before it is saved.'],
+    ],
     s: 'Learning the DASH diet for healthier blood pressure.',
     a: 'DASH Sehat teaches people with high blood pressure about the DASH diet, with clear lessons, real examples and everyday tips. It was made for a health study.',
     bh: 'How it works',
@@ -79,6 +106,15 @@ export const PROJECTS = [
     flat: 1,
     img: ['diakita.jpg', 'diakita-2.jpg', 'diakita-3.jpg'],
     card: 'diakita-card.jpg',
+    link: 'https://diakita.vercel.app',
+    code: 'https://github.com/Hivvhivv/SigapDiare',
+    stack: [
+      ['next', 'Pages and server together in one project.'],
+      ['ts', 'Typed code, so mistakes show up before users find them.'],
+      ['tailwind', 'The colours, spacing and layout.'],
+      ['mongodb', 'Where checklists and the child’s logs are stored.'],
+      ['prisma', 'The link between the code and the database.'],
+    ],
     s: 'Helping parents prevent and handle diarrhoea in small children.',
     a: 'DiaKita teaches parents, grandparents and carers how to recognise, prevent and handle diarrhoea in toddlers, in words that are easy to follow.',
     bh: 'How it works',
@@ -177,7 +213,7 @@ export const SKILLS = [
   {
     id: 'skill-web',
     n: 'Websites',
-    j: 'HTML, CSS, JavaScript',
+    j: 'HTML, CSS, JavaScript, TypeScript',
     a: 'Building websites that are interactive and responsive.',
     r: ['hearme', 'pantaumanis', 'dash-sehat', 'diakita', 'cgroovy'],
   },

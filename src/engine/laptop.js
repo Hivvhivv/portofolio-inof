@@ -1,4 +1,5 @@
 import { GROUPS, PROJECTS, SKILL_SYMBOLS } from '../data/cards.js';
+import { TECH } from '../data/tech.js';
 import {
   $,
   E,
@@ -254,19 +255,25 @@ export const openCard = (id, box) => {
   const dl = [
       ['Type', k === 'c' ? 'Skill' : p.j],
       ['Team', p.team],
-      ['Tools', k === 'c' ? p.j : p.tool],
+      ['Tools', k === 'c' ? p.j : p.tool || p.stack?.map(([t]) => TECH[t][0]).join(', ')],
     ].filter((x) => x[1]),
     fit2 = (x) => `style="background:${x.c || '#e2d1c0'}"`,
     img = (n, t) => `<div class="wd" ${fit2(p)}><img src="${pic(p, n)}" alt="${E(t)}"></div>`,
     rel = (p.r || []).map((r) => PROJECTS.find((x) => x.id === r));
   const duo = (h, t) => `<section class="dt dp"><h2>${h}</h2><p>${E(t)}</p></section>`,
-    fig = p.link
+    fig = (p.link
       ? `<a class="go" href="${E(p.link)}" target="_blank" rel="noopener">${p.link.includes('figma') ? 'Open in Figma' : 'Visit website'}</a>`
+      : '') +
+      (p.code
+        ? `<a class="go alt" href="${E(p.code)}" target="_blank" rel="noopener">View code</a>`
+        : ''),
+    tech = p.stack
+      ? `<section class="stp tech dp"><h2>Built with</h2><ul>${p.stack.map(([t, d]) => `<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${TECH[t][1]}"/></svg><div><h3>${TECH[t][0]}</h3><p>${E(d)}</p></div></li>`).join('')}</ul></section>`
       : '';
   D.innerHTML = `<div class="dbar"><i></i></div>
 <header class="dhero pj ${k === 'c' ? 'sk1' : ''}" ${k === 'c' ? '' : fit2(p)}>${p.img ? `<div class="sh ${k === 'o' || p.id === 'cgroovy' || p.flat ? 'flat' : ''}"><img src="${pic(p, 1)}" alt="${E(p.n)}"></div>` : ''}<div class="tx" style="color:${['#ecd4c4', '#efe2b2'].includes(p.c) || p.flat || k === 'c' ? '#2a1a12' : '#fff'}"><h1>${E(p.n)}</h1><p>${E(p.s || p.a)}</p>${fig}</div></header>
 <div class="dp"><dl class="meta">${dl.map((x) => `<div><dt>${x[0]}</dt><dd>${E(x[1])}</dd></div>`).join('')}</dl></div>
-${k === 'c' ? '<div style="height:40px"></div>' : duo(k === 'p' ? 'What it is' : 'What it was', p.a) + (k === 'p' ? img(2, p.n + ' screens') : '') + duo(p.bh ? p.bh : k === 'o' ? 'What it gave me' : p.id === 'cgroovy' ? 'On the home page' : 'My part', p.b) + `<section class="stp dp" style="padding-bottom:56px"><h2>${p.wh || (k === 'p' ? 'What I worked on' : 'What I learned')}</h2><ol>${p.w.map((x) => `<li><h3>${E(x[0])}</h3><p>${E(x[1])}</p></li>`).join('')}</ol></section>`}
+${k === 'c' ? '<div style="height:40px"></div>' : duo(k === 'p' ? 'What it is' : 'What it was', p.a) + (k === 'p' ? img(2, p.n + ' screens') : '') + duo(p.bh ? p.bh : k === 'o' ? 'What it gave me' : p.id === 'cgroovy' ? 'On the home page' : 'My part', p.b) + `<section class="stp dp" style="padding-bottom:56px"><h2>${p.wh || (k === 'p' ? 'What I worked on' : 'What I learned')}</h2><ol>${p.w.map((x) => `<li><h3>${E(x[0])}</h3><p>${E(x[1])}</p></li>`).join('')}</ol></section>` + tech}
 ${k === 'p' ? `<section class="pair dp" style="padding-block:0 64px">${img(3, p.n + ' screens')}<div><h2>${p.lh || 'What it taught me'}</h2><p style="margin-top:16px;font-size:19px">${E(p.l)}</p>${fig}</div></section>` : ''}
 ${rel.length ? `<section class="rel dp"><h2>I used this in</h2><div>${rel.map((x) => `<a href="#${x.id}"><img src="${pic(x, 1)}" alt="" style="background:${x.c};object-fit:${x.id === 'cgroovy' || x.flat ? 'cover' : 'contain'}"><b>${E(x.n)}</b>${E(x.j)}</a>`).join('')}</div></section>` : ''}
 ${L.length > 1 ? `<a class="dn" href="#${b.id}">${b.img ? `<img src="${pic(b, 2)}" alt="" loading="lazy">` : ''}<div class="dp"><span>Next card</span><b>${E(b.n)}</b></div></a>` : ''}`;
