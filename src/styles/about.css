@@ -1,0 +1,88 @@
+#s-about .dark {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle var(--r, 200px) at var(--mx, 65%) var(--my, 55%),
+    #ffc98326 0,
+    #ffb66a14 45%,
+    #120a06d1 100%
+  );
+  transition: opacity 1.2s;
+}
+
+#s-about.all .dark {
+  opacity: 0.45;
+}
+
+#s-about h2 {
+  position: absolute;
+  left: 9%;
+  top: 13%;
+}
+
+.fact {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  max-width: var(--m, 46%);
+  rotate: var(--a, -2deg);
+  font: clamp(25px, 2.5vw, 38px)/1.12 var(--hand);
+  opacity: 0.1;
+  filter: blur(3px);
+  transition:
+    opacity 0.9s,
+    filter 0.9s;
+  text-shadow: 0 1px 12px #1a0d06;
+}
+
+.fact.lit {
+  opacity: 1;
+  filter: none;
+}
+
+#s-about {
+  touch-action: none;
+  cursor: none;
+}
+
+#s-about .tip {
+  bottom: 26px;
+  cursor: auto;
+}
+
+#s-about .tip button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1.5px solid #fff;
+  border-radius: 99px;
+  margin-left: 12px;
+  font-weight: 600;
+}
+
+#s-about .tip button:hover {
+  background: #fff;
+  color: #2a1a12;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  #s-about h2 {
+    left: 6%;
+    top: 11%;
+  }
+
+  .fact {
+    left: 6%;
+    top: var(--py);
+    max-width: 86%;
+    font-size: clamp(17px, 3svh, 32px);
+  }
+
+  #s-about .tip {
+    line-height: 1.5;
+  }
+
+  #s-about .tip button {
+    display: block;
+    margin: 8px auto 0;
+  }
+}

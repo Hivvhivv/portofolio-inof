@@ -1,0 +1,99 @@
+.bar {
+  position: fixed;
+  z-index: 9;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding: 16px max(2.5vw, 20px);
+  transition:
+    background 0.4s,
+    color 0.4s;
+  color: #fff;
+}
+
+.bar .logo {
+  font:
+    700 32px/1 Figtree,
+    sans-serif;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  padding: 6px 0;
+}
+
+.bar nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 38px);
+  margin-left: auto;
+}
+
+.bar nav a {
+  text-decoration: none;
+  padding: 10px 0 6px;
+  border-bottom: 2px solid transparent;
+}
+
+.bar nav a:hover,
+.bar nav a.on {
+  border-color: currentColor;
+}
+
+#sun {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  margin-left: 4px;
+}
+
+[data-at="about"] {
+  background: var(--wall);
+  color: var(--ink);
+}
+
+[data-at="journey"] {
+  background: var(--taupe);
+  color: var(--ink);
+}
+
+[data-at="projects"] {
+  background: var(--coal);
+}
+
+[data-at="interests"] {
+  background: var(--wood);
+}
+
+[data-at="journal"] {
+  background: var(--coal);
+}
+
+[data-at="contact"] {
+  background: var(--leaf);
+}
+
+@media (max-width: 640px) {
+  .bar {
+    flex-wrap: wrap;
+    padding-block: 8px;
+  }
+
+  .bar nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: clamp(13px, 3.8vw, 16px);
+  }
+
+  .bar nav a {
+    flex: none;
+  }
+
+  /* the logo already leads home */
+  .bar nav a[href="#home"] {
+    display: none;
+  }
+}

@@ -1,0 +1,84 @@
+#s-contact {
+  background:
+    radial-gradient(ellipse at 30% 20%, #e9c79c, transparent 55%),
+    radial-gradient(ellipse at 90% 125%, #7c4526, transparent 55%), #b9814f;
+  color: #2a1a12;
+  touch-action: none;
+}
+
+#s-contact > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#s-contact h2 {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(92px, 15vh, 132px);
+  translate: -50% 0;
+  width: max-content;
+  max-width: 88vw;
+  text-align: center;
+  font-size: clamp(44px, 6.4vw, 92px);
+}
+
+.ice {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 24%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: clamp(16px, 1.5vw, 21px);
+  color: #2a1a12;
+  text-decoration: none;
+  background: linear-gradient(135deg, #fffffff2, #fff7eccc 45%, #f3dfc8d9);
+  box-shadow:
+    inset 0 0 0 3px #ffffffd0,
+    inset -12px -14px 24px #b9814f73,
+    0 16px 26px #4a240f59;
+  will-change: transform;
+  touch-action: none;
+}
+
+.ice:hover {
+  box-shadow:
+    inset 0 0 0 5px #fff,
+    inset -12px -14px 24px #b9814f73,
+    0 16px 26px #4a240f59;
+}
+
+#straw {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 26px;
+  height: 150vh;
+  margin: -150vh 0 0 -13px;
+  border-radius: 0 0 13px 13px;
+  background: linear-gradient(90deg, #0f0d0e, #3b3638 35%, #141213);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  opacity: 0.95;
+}
+
+#s-contact .msg {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(20px, 5vh, 46px);
+  translate: -50% 0;
+  width: max-content;
+  max-width: 92vw;
+  background: #2a1a12;
+  color: #fff;
+  border-radius: 22px;
+  padding: 12px 24px;
+  text-align: center;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}

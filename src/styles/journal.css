@@ -1,0 +1,108 @@
+#s-journal .tint,
+#s-journal .beam,
+#s-journal .bulb {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+#s-journal .beam {
+  background: linear-gradient(
+    112deg,
+    transparent 30%,
+    #ffe2b0 31%,
+    #ffe2b0a0 41%,
+    transparent 42%,
+    transparent 45%,
+    #ffe2b0b0 46%,
+    transparent 53%
+  );
+  filter: blur(5px);
+}
+
+#s-journal .bulb {
+  background: radial-gradient(
+    circle at var(--lx) var(--ly),
+    #ffc27ab0,
+    #ffa65438 22%,
+    transparent 46%
+  );
+}
+
+#s-journal .shade2 {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 20%, #1d100a80 45%, #1d100a80 72%, transparent);
+}
+
+.jl {
+  position: absolute;
+  left: 29%;
+  top: 50%;
+  translate: 0 -50%;
+  width: min(700px, 64%);
+  display: grid;
+  grid-template-columns: min(30vh, 250px) minmax(0, 1fr);
+  gap: 16px 40px;
+  align-items: center;
+}
+
+#clock {
+  width: 100%;
+  touch-action: none;
+  cursor: grab;
+  overflow: visible;
+}
+
+#clock:active {
+  cursor: grabbing;
+}
+
+#jt {
+  font: clamp(38px, 4vw, 60px)/1.02 var(--hand);
+}
+
+#jh {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+#jp {
+  font-size: 19px;
+  margin-top: 10px;
+  max-width: 26em;
+}
+
+.jx {
+  min-height: 190px;
+  text-shadow: 0 1px 10px #1a0d06;
+}
+
+.jl input {
+  grid-column: 1/-1;
+  width: 100%;
+  height: 44px;
+  accent-color: var(--lamp);
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .jl {
+    left: 22px;
+    right: 22px;
+    width: auto;
+    grid-template-columns: minmax(0, 1fr);
+    top: 47%;
+  }
+
+  #clock {
+    width: 180px;
+  }
+
+  #s-journal .shade2 {
+    background: #1d100a70;
+  }
+
+  .jx {
+    min-height: 215px;
+  }
+}

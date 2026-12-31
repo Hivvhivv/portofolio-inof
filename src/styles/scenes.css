@@ -1,0 +1,69 @@
+/* every object on the desk is a place the camera can enter */
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  overflow: hidden;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  color: #fff;
+}
+
+.scene[hidden],
+#sbar[hidden] {
+  display: none;
+}
+
+.scene h2 {
+  transform: rotate(-2deg);
+}
+
+#sbar {
+  position: fixed;
+  z-index: 18;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px max(2vw, 14px);
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+#sbar button {
+  pointer-events: auto;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 99px;
+  background: #2a1a12;
+  color: #fff;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px #0004;
+}
+
+#sbar button:hover {
+  background: #56301e;
+}
+
+.scene [hidden] {
+  display: none !important;
+}
+
+.scene:focus {
+  outline: none;
+}
+
+.tip {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  translate: -50% 0;
+  font-size: 16px;
+  text-align: center;
+  width: max-content;
+  max-width: 90vw;
+}

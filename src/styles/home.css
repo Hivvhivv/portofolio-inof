@@ -1,0 +1,291 @@
+#home {
+  height: 100svh;
+  background: #2a1a12;
+}
+
+.room {
+  height: 100%;
+  overflow: auto hidden;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.room::-webkit-scrollbar {
+  display: none;
+}
+
+.track {
+  position: relative;
+  height: 100%;
+  width: max(100vw, 177.7svh);
+  overflow: hidden;
+}
+
+.cam {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  aspect-ratio: 1672/941;
+  translate: 0 -50%;
+  will-change: transform;
+}
+
+.cam.go {
+  transform: scale(2.1);
+  transition: transform 1.25s cubic-bezier(0.6, 0, 0.3, 1);
+}
+
+.cam img:first-child {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cam img {
+  transition: filter 0.8s;
+}
+
+.night .cam img {
+  filter: brightness(0.5) saturate(0.85);
+}
+
+.glow,
+.dim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s;
+}
+
+.glow {
+  background: radial-gradient(
+    ellipse 30% 42% at 35% 56%,
+    #ffb45e8c,
+    #ff9a3c30 50%,
+    transparent 75%
+  );
+}
+
+.night .glow {
+  opacity: 1;
+}
+
+.dim {
+  background: radial-gradient(
+    ellipse 22% 32% at var(--hx, 50%) var(--hy, 50%),
+    transparent 45%,
+    #140a06a8 100%
+  );
+}
+
+.cam.lit .dim {
+  opacity: 1;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #1d100a8c, transparent 42%), linear-gradient(#1d100a80, transparent 20%);
+}
+
+.cam svg.marks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.marks g {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.marks text {
+  font: 32px var(--hand);
+  fill: #fff;
+  stroke: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.marks path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 0.25s,
+    opacity 0.2s;
+}
+
+.marks g.on text {
+  opacity: 1;
+}
+
+.marks g.on path {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition:
+    stroke-dashoffset 0.5s 0.12s ease-out,
+    opacity 0.01s 0.12s;
+}
+
+.marks g.on path + path {
+  transition:
+    stroke-dashoffset 0.2s 0.55s,
+    opacity 0.01s 0.55s;
+}
+
+/* with a mouse, every object keeps its name in sight; the arrow comes on hover */
+@media (hover: hover) {
+  .marks text {
+    opacity: 1;
+    filter: drop-shadow(0 1px 3px #1a0d06b0);
+  }
+
+  .cam.lit .marks g:not(.on) text {
+    opacity: 0.35;
+  }
+
+  .leaving .marks g text {
+    opacity: 0 !important;
+  }
+}
+
+.hot {
+  position: absolute;
+  display: block;
+  border-radius: 10px;
+}
+
+.hot::after {
+  content: "";
+  position: absolute;
+  left: var(--dx, 94%);
+  top: var(--dy, 5%);
+  width: 12px;
+  height: 12px;
+  margin: -6px;
+  border-radius: 50%;
+  background: #fff;
+  animation: ping 2.4s infinite;
+  transition: opacity 0.2s;
+}
+
+.hot.on::after,
+.go .hot::after,
+.leaving .hot::after {
+  opacity: 0;
+}
+
+#h-journal {
+  --dx: 62%;
+  --dy: 40%;
+}
+
+#h-about {
+  --dx: 42%;
+  --dy: 22%;
+}
+
+#h-contact {
+  --dx: 50%;
+  --dy: 36%;
+}
+
+#h-interests {
+  --dx: 18%;
+  --dy: 46%;
+}
+
+@keyframes ping {
+  0% {
+    box-shadow: 0 0 0 0 #fffa;
+  }
+
+  70%,
+  100% {
+    box-shadow: 0 0 0 18px #fff0;
+  }
+}
+
+.copy {
+  position: absolute;
+  left: max(20px, 6.4%);
+  top: max(116px, 18%);
+  max-width: 470px;
+  color: #fff;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+
+.copy a {
+  pointer-events: auto;
+}
+
+.leaving .copy {
+  opacity: 0;
+}
+
+.copy h1 {
+  font-size: clamp(38px, 3.6vw, 64px);
+  transform: rotate(-4deg);
+  transform-origin: left;
+  white-space: nowrap;
+}
+
+.copy svg {
+  display: block;
+  width: 78%;
+  margin: 2px 0 16px 18%;
+}
+
+.copy p {
+  font-size: clamp(17px, 1.15vw, 20px);
+  line-height: 1.5;
+  max-width: 350px;
+  text-shadow: 0 1px 8px #0008;
+}
+
+.copy a {
+  display: inline-flex;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 11px 22px;
+  border: 1.5px solid #fff;
+  border-radius: 99px;
+  text-decoration: none;
+  font-weight: 500;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+
+.copy a:hover {
+  background: #fff;
+  color: #2a1a12;
+}
+
+@media (max-width: 900px) {
+  .copy {
+    left: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .copy {
+    max-width: 350px;
+  }
+
+  .copy h1 {
+    font-size: 40px;
+  }
+}
